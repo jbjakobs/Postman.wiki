@@ -90,7 +90,7 @@ In the third and fourth case, a data file of type csv is expected to be present.
 
 Notice that the <metadata> element must be valid XML data, otherwise the test build will fail.
 
-Notice that the text before and after the <metadata> element can be used - it is ignored when the test build is reading the <metadata> element.
+Notice that text before and after the <metadata> element can be inserted - it is ignored when the WorkItemGenerator project is parsing the the Postman Folder Description for a <metadata> element.
 
 The file AzureDevOps.xml in the project needs to be updated with relevant ADO setup information:
 
