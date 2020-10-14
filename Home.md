@@ -13,14 +13,14 @@ There are in general two ways of running test cases in ADO:
 MSTest is a Microsoft based unit test type framework, and is equivalent to many other unit test framework, like nunit, junit, Google test, etc.
 The source code for a test class typically looks like
 
-[TestClass]
+[TestClass]  
 public class MyTestSuite 
-{
-  [TestMethod]
-  public void MyTestCase1()
-  {
-     //Test code
-  }
+{  
+  [TestMethod]  
+  public void MyTestCase1()  
+  {  
+     //Test code  
+  }  
 
   [TestMethod]
   public void MyTestCase2()
