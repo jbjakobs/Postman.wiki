@@ -66,8 +66,41 @@ When the Wrapper project is built in a pipeline (or locally), a code generation 
 After the code generation step, the project is compiled. After a successful project compilation, the project output binaries now contains up-to-date MSTest test cases representing all Postman test cases in the repository.
 
 ### Mapping of Postman test cases to ADO work item Test Cases
-TODO
+Whem the project WorkItemGenerator is built in the pipeline (or locally), a postbuild step executes the mapping engine, which ensures mapping between wrapped MSTest test cases and ADO work items. The mapping is created or updated as follows:
 
+**Case 1**
+
+Given: A MSTest case represents a Postman Folder "MyFolder1" in CollectionFile "MyCollection1". The Postman Folder Description does not contain a <metadata> element.
+
+Then: ADO is checked to see if an existing work item named "MyCollection1 - MyFolder1" of type "Test Case" exists already. If this work item exists, relevant automation fields are updated on this work item if needed.
+
+Notice if you subsequently change the name of the ADO Test Case, then if cannot be found when building the project next time, and then a new ADO Test Case will be created.
+
+**Case 2**
+
+Given: A MSTest case represents a Postman Folder "MyFolder2" in CollectionFile "MyCollection2". The Postman Folder Description contains a <metadata> element, with one of four following layouts:
+
+![image](https://user-images.githubusercontent.com/72505568/96004498-c66fb100-0e3b-11eb-8424-ec6bec30e4e2.png)
+
+In the first case, the Postman Folder is mapped to ADO Test Case with id 1001, and relevant automation fields are updated on this work item if needed.
+
+In the second case, the Postman Folder is mapped to three ADO Test Cases with id 1001, 1002 and 1003, and relevant automation fields are updated on these ADO Test Cases if needed. This covers the scenario where one Postman Folder represents multiple ADO test cases. If an ADO Test Case with the specified id cannot be located, the build of this project will fail.
+
+In the third and fourth case, a data file of type csv is expected to be present. The purpose of the attribute "dataline" is to map specific rows in the data file to specific ADO test cases. In the third case, the Postman folder is linked to ADO Test Case with id 1001, and each row in the data file containing the value of the attribute "dataline" in the first column, will be executed. In the fourth case, the Postman folder is linked to two different ADO Test Cases, and the attribute value again determines which rows in the corresponding csv file are used for execution. Notice the use of the separator ";" to add multiple values in the attribute "dataline".
+
+Notice that the <metadata> element must be valid XML data, otherwise the test build will fail.
+
+Notice that the text before and after the <metadata> element can be used - it is ignored when the test build is reading the <metadata> element.
+
+The file AzureDevOps.xml in the project needs to be updated with relevant ADO setup information:
+
+![image](https://user-images.githubusercontent.com/72505568/96004643-f28b3200-0e3b-11eb-9944-f0f2beff8db8.png)
+
+The "Url" and "Project" values are necessary to create the connection for the WorkItemGenerator project to connect to ADO.
+
+The "AreaPath" value is used to specify the Area Path field value in the ADO Test Case.
+
+Notice that it is also possible so specify custom fields in this xml files. If specified, these fields will be filled with the given values. This is needed in case of customized ADO Test Cases with mandatory fields. If these are not set when saving the ADO Test Case, the save will fail.
 
 ## Setting up the pipelines
 TODO
