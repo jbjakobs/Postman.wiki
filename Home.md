@@ -100,7 +100,7 @@ The "Url" and "Project" values are necessary to create the connection for the Wo
 
 The "AreaPath" value is used to specify the Area Path field value in the ADO Test Case.
 
-Notice that it is also possible so specify custom fields in this xml files. If specified, these fields will be filled with the given values. This is needed in case of customized ADO Test Cases with mandatory fields. If these are not set when saving the ADO Test Case, the save will fail.
+Notice it is also possible so specify custom fields with belonging default values in this xml file. If specified, these custom fields will be given the values when creating or updating the ADO Test Case. This is needed in case of customized ADO Test Cases with mandatory fields. If these are not set when saving the ADO Test Case, the save will fail.
 
 ## Setting up the pipelines
 TODO
