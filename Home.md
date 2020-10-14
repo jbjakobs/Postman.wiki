@@ -43,12 +43,20 @@ Postman files of type: environment, globals and data files files belonging to a 
 
 
 ## Details of the implementation
+TODO
 ### Overview of source code content of solution
+TODO
 ### Generation of MSTest wrapper test methods
+TODO
 ### Mapping of Postman test cases to ADO work item Test Cases
+TODO
 
 ## Setting up the pipelines
+TODO
 ### Setting up a build pipeline
+TODO
 ### Setting up a release pipeline
+TODO
 
 ## Running Postman test cases in Azure DevOps Test Plan
+TODO
