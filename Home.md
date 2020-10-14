@@ -43,20 +43,44 @@ Postman files of type: environment, globals and data files files belonging to a 
 
 
 ## Details of the implementation
-TODO
 ### Overview of source code content of solution
-TODO
+This guide assumes the source code is checked into an ADO repository, following the same path structure as shown below
+
+![image](https://user-images.githubusercontent.com/72505568/95994616-ce762380-0e30-11eb-85c7-2918f0f9ea7b.png)
+
+There are three projects in the solution: 
+
+The Common project contains various helper classes/methods.
+
+The Wrapper project handles code-generation Postman Collection/folder wrappers, as well as the exeucution of these tests.
+
+The WorkItemGenerator project ensures creating and updating mapping of wrapped test cases to ADO work item test cases.
+
 ### Generation of MSTest wrapper test methods
-TODO
+When the Wrapper project is built in a pipeline (or locally), a code generation using T4 templating will be carried out before the actual project is being compiled. This code generation will perform the folling sequence:
+
+1. Search for all collection files in the Git repository fulfilling the standard Postman naming convention as described earlier.
+
+2. For each collection file, a class with the MSTest [TestClass] attribute on it will be generated, and for each folder in the collection file, a method with MSTest [TestMethod] attribute will likewise be generated. The actual code content of this method is a one line call to a handler for executing the actual Postman test case.  
+
+After the code generation step, the project is compiled. After a successful project compilation, the project output binaries now contains up-to-date MSTest test cases representing all Postman test cases in the repository.
+
 ### Mapping of Postman test cases to ADO work item Test Cases
 TODO
+
 
 ## Setting up the pipelines
 TODO
 ### Setting up a build pipeline
 TODO
+mshosted agent, use the win2019 image
+enable oath token availability
 ### Setting up a release pipeline
 TODO
 
 ## Running Postman test cases in Azure DevOps Test Plan
 TODO
+
+## Final notes
+TODO
+Test case independency
