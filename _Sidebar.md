@@ -1,1 +1,0 @@
-[Documentation](https://github.com/jbjakobs/Postman/wiki/Documantation)
