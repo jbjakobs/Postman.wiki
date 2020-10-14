@@ -25,8 +25,16 @@ First of all, it is relevant to understand how Postman test cases are structured
 
 ![](https://user-images.githubusercontent.com/72505568/95967575-b42a4e80-0e0c-11eb-8e9f-529c1b960336.png)
 
-So, a collection can contain folders, which in turn can contain requests. This is very similar to the layout of MSTest described above. Since this implementation use MSTest as a wrapper to execute Postman tests, the following, natural mapping has been made:
+So, a collection can contain folders, which in turn can contain requests. This is very similar to the layout of MSTest described above. Since this implementation use MSTest as a wrapper to execute Postman tests, the following, natural mapping has been chosen:
 
 MSTest TestClass - Postman Collection
 
 MSTest TestMethod - Postman Folder
+
+## Details of the implementation
+
+## Setting up the pipelines
+### Setting up a build pipeline
+### Setting up a release pipeline
+
+## E2E example
