@@ -35,6 +35,11 @@ Of course, each collection needs to be checked into the ADO repository. This is 
 
 ![image](https://user-images.githubusercontent.com/72505568/95969100-96f67f80-0e0e-11eb-9220-4026b9c0c5bf.png)
 
+Postman files of type: Environment, Globals and Data files files must be saved in same directory as the Collection file.
+
+Collection files may be in different directories.
+
+
 ## Details of the implementation
 ### Overview of source code content of solution
 ### Generation of MSTest wrapper test methods
