@@ -32,9 +32,12 @@ MSTest TestClass - Postman Collection
 MSTest TestMethod - Postman Folder
 
 ## Details of the implementation
+### Overview of source code content of solution
+### Generation of MSTest wrapper test methods
+### Mapping of Postman test cases to ADO work item Test Cases
 
 ## Setting up the pipelines
 ### Setting up a build pipeline
 ### Setting up a release pipeline
 
-## E2E example
+## Running Postman test cases in Azure DevOps Test Plan
