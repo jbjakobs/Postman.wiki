@@ -27,9 +27,13 @@ First of all, it is relevant to understand how Postman test cases are structured
 
 So, a collection can contain folders, which in turn can contain requests. This is very similar to the layout of MSTest described above. Since this implementation use MSTest as a wrapper to execute Postman tests, the following, natural mapping has been chosen:
 
-MSTest TestClass - Postman Collection
+MSTest TestClass <-> Postman Collection
 
-MSTest TestMethod - Postman Folder
+MSTest TestMethod <-> Postman Folder
+
+Of course, each collection needs to be checked into the ADO repository. This is done by exporting the collection file from Postman into a file, and checking this file into the ADO repository. Collection files (and other relevant Postman files) need to follow the following naming convention:
+
+![image](https://user-images.githubusercontent.com/72505568/95969100-96f67f80-0e0e-11eb-9220-4026b9c0c5bf.png)
 
 ## Details of the implementation
 ### Overview of source code content of solution
