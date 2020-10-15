@@ -28,7 +28,7 @@ Of course, each collection needs to be checked into the ADO repository. This is 
 
 ![image](https://user-images.githubusercontent.com/72505568/95969100-96f67f80-0e0e-11eb-9220-4026b9c0c5bf.png)
 
-<CollectionName> must be unique.
+CollectionName must be unique.
 
 Collection files may be saved in different directories in the repository.
 
