@@ -1,13 +1,6 @@
 # Overview
 This repository contains a solution for enabling postman tests as first class citizens in Azure DevOps pipelines, meaning that each postman test case is represented by an Azure DevOps (ADO) work item of type "test case", and can thus participate in Test Plans.
 
-## ADO pipeline overview
-There are in general two ways of running test cases in ADO:
-
-1. In a build pipeline. Test source code is checked into the repository. It might need to be compiled, depending upon the test framework. A build task in the pipeline can compile the test source code. Another build task in the pipeline can execute the tests, and the test results can be viewed as part of the build pipeline result. This is convenient for e.g. unit tests, for which you typically are not interested in setting up test plans etc.
-
-2. In a release pipeline. In order to use a release pipeline for testing, you setup a Test Plan (TP) in ADO, and add test cases to the TP. Then you can run automated tests in a TP by specifying which release pipeline to use. In the release pipeline setup, you specify which build artefacts to use (like test code/binaries and related dependencies, test execution prerequisites, etc). An automated test must contain metadata about the location and type of the test.
-
 ## Test case automation in ADO
 ### How does test cases based on MSTest fit into ADO?
 MSTest is a Microsoft based unit test type framework, and is equivalent to many other unit test framework, like nunit, junit, Google test, etc.
@@ -60,7 +53,6 @@ The WorkItemGenerator project ensures creating and updating mapping of wrapped t
 When the Wrapper project is built in a pipeline (or locally), a code generation using T4 templating will be carried out before the actual project is being compiled. This code generation will perform the folling sequence:
 
 1. Search for all collection files in the Git repository fulfilling the standard Postman naming convention as described earlier.
-
 2. For each collection file, a class with the MSTest [TestClass] attribute on it will be generated, and for each folder in the collection file, a method with MSTest [TestMethod] attribute will likewise be generated. The actual code content of this method is a one line call to a handler for executing the actual Postman test case.  
 
 After the code generation step, the project is compiled. After a successful project compilation, the project output binaries now contains up-to-date MSTest test cases representing all Postman test cases in the repository.
@@ -103,11 +95,51 @@ The "AreaPath" value is used to specify the Area Path field value in the ADO Tes
 Notice it is also possible so specify custom fields with belonging default values in this xml file. If specified, these custom fields will be given the values when creating or updating the ADO Test Case. This is needed in case of customized ADO Test Cases with mandatory fields. If these are not set when saving the ADO Test Case, the save will fail.
 
 ## Setting up the pipelines
-TODO
+
+There are in general two ways of running test cases in ADO:
+
+1. In a build pipeline. Test source code is checked into the repository. It might need to be compiled, depending upon the test framework. A build task in the pipeline can compile the test source code. Another build task in the pipeline can execute the tests, and the test results can be viewed as part of the build pipeline result. This is convenient for e.g. unit tests, for which you typically are not interested in setting up test plans etc.
+2. In a release pipeline. In order to use a release pipeline for testing, you setup a Test Plan (TP) in ADO, and add test cases to the TP. Then you can run automated tests in a TP by specifying which release pipeline to use. In the release pipeline setup, you specify which build artefacts to use (like test code/binaries and related dependencies, test execution prerequisites, etc). An automated test must contain metadata about the location and type of the test.
+
 ### Setting up a build pipeline
-TODO
-mshosted agent, use the win2019 image
-enable oath token availability
+
+1. In the ADO project, navigate to Pipelines/Pilelines, and select "New pipeline".
+2. Select "Use the classsic editor to create a pileline without YAML".
+3. Select a source for your code. 
+4. Select "Empty job" when selecting a template.
+5. Specify Pipeline properties, using "Agent Pool" = "Azure pipelines", "Agent specification" = "Windows-2019", "Allow scripts to access the OAuth token" = Yes.
+
+Notice the Agent specification will not work with "vs2017-win2016" due to an older version of Msbuild on that image, which does not support the T4 template feature being used in the project.
+
+6 Add build tasks as in below picture.
+
+![image](https://user-images.githubusercontent.com/72505568/96121433-5a9b5000-0ef0-11eb-93b5-288b973aa6d7.png)
+
+Specify properties for the MsBuild build task as in below picture:
+
+![image](https://user-images.githubusercontent.com/72505568/96121509-7272d400-0ef0-11eb-9f0e-fc834a927d65.png)
+
+Specify properties for the first Publish Build Artifacts build task as in below picture:
+
+![image](https://user-images.githubusercontent.com/72505568/96121733-bfef4100-0ef0-11eb-8236-c07b637d6b14.png)
+
+The property "Path to publish" must of course correspond to the relative path in repository containing the project "Common" of the solution.
+
+Specify properties for the second Publish Build Artifacts build task as in below picture:
+
+![image](https://user-images.githubusercontent.com/72505568/96121893-fb8a0b00-0ef0-11eb-9c9f-502908efb313.png)
+
+Specify properties for the third Publish Build Artifacts build task as in below picture:
+
+![image](https://user-images.githubusercontent.com/72505568/96122036-34c27b00-0ef1-11eb-9ad1-c6e4c6788acf.png)
+
+The property "Path to publish" must be the relative path of the root folder containing all Postman collection files (and associated Postman files).
+
+
+The reason for using three Publish Build Artifacts, instead of a single Publish Build Artifacts pointing at the Postman foot folder, is of course to reduce the size of the created build artifacts. If just a single Publish Build Artifacts was used, it would also publish all downloaded packages.
+
+Notice, presently this solution only works with a Git repository (due to the implemented algorithm for discovering the root of the repository folder)
+
 ### Setting up a release pipeline
 TODO
 
