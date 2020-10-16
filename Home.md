@@ -171,11 +171,24 @@ This allows you to run specific test cases in a Test Plan.
 
 There is also a value called "Test Plan". This is used triggering a release pipeline and running all automated test cases in a test plan. This is another usage, which can be exploited. The purpose of this wiki is however to execute selected test cases in a Test Plan, why the usage of this value is not investigated further in this wiki.
 
-
-
 ## Running Postman test cases in Azure DevOps Test Plan
-TODO
+With the pipelines setup as described above, it is now possible to use the normal flow when working with ADO Test Plans and executing test cases, like:
+1. Create new Test Plan
+2. Add existing Test Cases to the Test Plan
+3. Execute Test Cases by:
+
+![image](https://user-images.githubusercontent.com/72505568/96232723-57f43580-0f98-11eb-878e-4693802a440d.png)
+
+a. Selecting the Test Cases to be executed.
+b. click on the 3-dots, and select Run - Run with options.
+c. Select "Automated tests using release stage".
+d. Select an already generated build from the 3-dot button.
+e. Select the release pipeline.
+f. Select the stage.
+
+This is what it takes to kick off an automated run of selected test cases. It is possible to look details on the release pipeline when the tests are executing, just as it is possible to look at detailed Test Case results after the run, in the Test Plan.
 
 ## Final notes
-TODO
-Test case independency
+
+**Test case independency**
+It is a good practice to write test cases in such a way that there are no dependency on the test case execution order. 
