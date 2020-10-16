@@ -105,7 +105,7 @@ There are in general two ways of running test cases in ADO:
 
 ### Setting up a build pipeline
 
-1. In the ADO project, navigate to Pipelines/Pilelines, and select "New pipeline".
+1. In the ADO project, navigate to Pipelines/Pipelines, and select "New pipeline".
 2. Select "Use the classsic editor to create a pileline without YAML".
 3. Select a source for your code. 
 4. Select "Empty job" when selecting a template.
@@ -143,7 +143,35 @@ The reason for using three Publish Build Artifacts, instead of a single Publish 
 Notice, presently this solution only works with a Git repository (due to the implemented algorithm for discovering the root of the repository folder)
 
 ### Setting up a release pipeline
-TODO
+
+1. In the ADO project, navigate to Pipelines/Releases, and select "New release pipeline".
+2. Select "Start with Empty Job".
+3. Select "Add an artifact".
+
+The source type defaults to "Build", leave it at this default. 
+Specify property "Source (build pipeline" to be the earlier created build pipeline.
+Select "Add"
+
+4. For stages, click on the link in the Stage 1 for adding stage tasks.
+
+For the Agent job, the default settings will work without modification. Notice that the property "Artifact download" defaults to downloading all artifacts from the build pipeline, which means the build artifacts created in the build pipeline will be available for this release pipeline during execution - which is directly what is needed.
+
+5. Add three build tasks as shown in below picture:
+
+![image](https://user-images.githubusercontent.com/72505568/96228829-62153480-0f96-11eb-9de4-9f27c6ad6562.png)
+
+6. For the command line build task, set properties as per below picture:
+
+![image](https://user-images.githubusercontent.com/72505568/96229133-cafcac80-0f96-11eb-9452-7559ec3ccfe6.png)
+
+7. For the Visual Studio Test Platform Installer task, leave properties to default values.
+8. For the Visual Studio Test task, set property "Select test using" value to "Test Run". 
+
+This allows you to run specific test cases in a Test Plan. 
+
+There is also a value called "Test Plan". This is used triggering a release pipeline and running all automated test cases in a test plan. This is another usage, which can be exploited. The purpose of this wiki is however to execute selected test cases in a Test Plan, why the usage of this value is not investigated further in this wiki.
+
+
 
 ## Running Postman test cases in Azure DevOps Test Plan
 TODO
