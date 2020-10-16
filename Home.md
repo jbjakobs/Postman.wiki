@@ -191,6 +191,7 @@ This is what it takes to kick off an automated run of selected test cases. It is
 ## Final notes
 
 **Test case independency**
+
 It is a good practice to write test cases in such a way that there are no dependency on the test case execution order. The reason for that is that there is no documentation on the execution order of automated test in Azure DevOps, and hence automated tests with an interdependency might thus fail randomly if not executed in an expected order.
 
 Notice that Azure DevOps documentation does mention an Order field on test suites, but this only applies to manual test, not automated tests (see https://docs.microsoft.com/en-us/azure/devops/test/reference-qa?view=azure-devops#q-can-i-group-and-reorder-my-requirement-based-test-suites-together). 
