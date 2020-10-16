@@ -186,7 +186,7 @@ d. Select an already generated build from the 3-dot button.
 e. Select the release pipeline.
 f. Select the stage.
 
-This is what it takes to kick off an automated run of selected test cases. It is possible to look details on the release pipeline when the tests are executing, just as it is possible to look at detailed Test Case results after the run, in the Test Plan.
+This is what it takes to kick off an automated run of selected test cases. It is possible to look at execution details on the release pipeline when the tests are executing, just as it is possible to look at detailed Test Case results after the run, in the Test Plan.
 
 ## Final notes
 
