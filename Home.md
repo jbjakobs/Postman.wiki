@@ -113,6 +113,8 @@ There are in general two ways of running test cases in ADO:
 
 Notice the Agent specification will not work with "vs2017-win2016" due to an older version of Msbuild on that image, which does not support the T4 template feature being used in the project.
 
+
+
 6 Add build tasks as in below picture.
 
 ![image](https://user-images.githubusercontent.com/72505568/96121433-5a9b5000-0ef0-11eb-93b5-288b973aa6d7.png)
@@ -120,6 +122,8 @@ Notice the Agent specification will not work with "vs2017-win2016" due to an old
 Specify properties for the MsBuild build task as in below picture:
 
 ![image](https://user-images.githubusercontent.com/72505568/96121509-7272d400-0ef0-11eb-9f0e-fc834a927d65.png)
+
+Furthermore, tick the "Restore NuGet Packages" box under Advanced section. This ensures Nuget packages required in the solution are downloaded before build. This works, but is a depracated feature. A better option os to add a separate task before the build (called "NuGet Tool Installer), to retrieve the NuGet packages.
 
 Specify properties for the first Publish Build Artifacts build task as in below picture:
 
